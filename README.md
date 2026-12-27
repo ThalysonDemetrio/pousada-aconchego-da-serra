@@ -17,7 +17,11 @@ Nenhuma variável de ambiente é necessária.
 
 No ar em https://thalysondemetrio.github.io/pousada-aconchego-da-serra/. Cada push na `main` roda os testes e publica a pasta `public` no GitHub Pages (`.github/workflows/pages.yml`).
 
-A imagem gerada por `docker build -t pousada .` já contém o site e serve na porta 80. A publicação na VPS ainda não foi preparada.
+Na VPS, o site fica em `/srv/pousada` e roda com `compose.prod.yaml`, sem porta no host: só o Caddy compartilhado, pela rede `pousada_edge`, chega até ele. A versão é o hash curto do commit, em `POUSADA_TAG` no `.env` de lá.
+
+- Atualizar: copie o conteúdo do commit para `/srv/pousada`, mude `POUSADA_TAG` e rode `sudo docker compose -f compose.prod.yaml up -d --build --wait`.
+- Voltar versão: retorne `POUSADA_TAG` ao valor anterior e rode o mesmo comando sem `--build`.
+- Ligar o domínio: com o DNS já apontado para a VPS, copie `pousada.caddy` para `/srv/proxy/caddy/sites/`, valide e recarregue o Caddy conforme `/srv/docs/README.md`.
 
 ## Testes
 

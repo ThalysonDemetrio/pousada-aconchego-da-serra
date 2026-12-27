@@ -1,0 +1,7 @@
+www.aconchegodaserrabananeiras.com.br {
+	redir https://aconchegodaserrabananeiras.com.br{uri} permanent
+}
+
+aconchegodaserrabananeiras.com.br {
+	reverse_proxy site:80
+}

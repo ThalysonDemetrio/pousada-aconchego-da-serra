@@ -1,0 +1,11 @@
+name: pousada
+services:
+  site:
+    image: pousada-site:${POUSADA_TAG:?defina a versao}
+    build: .
+    mem_limit: 64m
+    restart: unless-stopped
+    networks: [pousada_edge]
+networks:
+  pousada_edge:
+    external: true
