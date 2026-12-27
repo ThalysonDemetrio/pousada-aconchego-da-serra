@@ -1,0 +1,9 @@
+name: pousada
+services:
+  site:
+    build: .
+    ports:
+      - "127.0.0.1:8088:80"
+    volumes:
+      - ./public:/usr/share/nginx/html:ro
+    restart: unless-stopped
