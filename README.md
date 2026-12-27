@@ -29,7 +29,7 @@ Os originais ficam em `fotos/cidade` e `fotos/pousada`, fora do Git. O site usa 
 
 ## Conteúdo provisório
 
-- A capa é uma ilustração da Igreja Matriz feita com IA, enviada pelo dono do projeto. As demais fotos devem ser sempre recentes.
+- A capa será a fachada da pousada; até a foto chegar, repete a imagem da Igreja Matriz, que é uma ilustração feita com IA. As demais fotos devem ser sempre recentes.
 - As fotos da cidade são da Prefeitura de Bananeiras (2025 e 2026). Falta a autorização dela por escrito para uso comercial.
 - A seção Festas não traz datas futuras. Atualize quando a prefeitura divulgar a programação.
 - O símbolo ao lado do nome é provisório, até chegar o logo original.

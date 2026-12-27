@@ -62,7 +62,7 @@
 .about__text { display: grid; gap: 20px; justify-items: start; max-width: 54ch; color: var(--ink-soft); }
 .about__text .link { color: var(--ink); }
 .about__text .link:hover { color: var(--accent); }
-.about__photo { grid-column: 1 / -1; width: 100%; aspect-ratio: 21 / 9; object-fit: cover; object-position: 50% 60%; border-radius: var(--radius); }
+.about__photo { grid-column: 1 / -1; width: 100%; aspect-ratio: 21 / 9; object-fit: cover; object-position: 62% 35%; border-radius: var(--radius); }
 
 /* Festas */
 .events { padding-bottom: var(--section); }
