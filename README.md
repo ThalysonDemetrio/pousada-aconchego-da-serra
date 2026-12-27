@@ -27,6 +27,10 @@ Na VPS, o site fica em `/srv/pousada` e roda com `compose.prod.yaml`, sem porta 
 
 `bun test` cobre o cálculo de noites, as validações e a mensagem do WhatsApp.
 
+## Domínio e Google
+
+O domínio aparece em `public/index.html` (canonical, Open Graph e JSON-LD), `public/robots.txt`, `public/sitemap.xml` e `pousada.caddy`. Se ele mudar, troque nos quatro. O JSON-LD só traz dados confirmados pela pousada.
+
 ## Fotos
 
 Os originais ficam em `fotos/cidade` e `fotos/pousada`, fora do Git. O site usa versões WebP reduzidas e sem metadados, em `public/img`.
