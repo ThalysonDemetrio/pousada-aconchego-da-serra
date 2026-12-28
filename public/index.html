@@ -172,24 +172,49 @@
       </div>
       <ul class="rooms__list">
         <li class="room">
-          <h3>Casal</h3>
-          <p>Para uma viagem a dois, com calma, ar-condicionado e café da manhã incluso.</p>
-          <span class="room__price">Diária sob consulta</span>
-          <button class="button button--outline" type="button" data-room="Casal" aria-label="Consultar acomodação para casal">Consultar</button>
+          <div class="room__text">
+            <h3>Casal</h3>
+            <p>Para uma viagem a dois, com calma, ar-condicionado e café da manhã incluso.</p>
+            <span class="room__price">Diária sob consulta</span>
+            <button class="button button--outline" type="button" data-room="Casal" aria-label="Consultar acomodação para casal">Consultar</button>
+          </div>
+          <div class="room__photos">
+            <button class="photo" type="button"><img src="img/quarto-casal-ar-1200.webp" width="1200" height="1600" loading="lazy" alt="Quarto com cama de casal larga, toalhas enroladas e ar-condicionado na parede"><span class="photo__caption">Ar-condicionado</span></button>
+            <button class="photo" type="button"><img src="img/quarto-casal-1200.webp" width="1200" height="1600" loading="lazy" alt="Quarto com cama de casal, manta caramelo e parede em tom de areia"><span class="photo__caption">Cama de casal</span></button>
+          </div>
         </li>
         <li class="room">
-          <h3>Família</h3>
-          <p>Para ficar todo mundo perto, em acomodações que recebem até 6 pessoas.</p>
-          <span class="room__price">Diária sob consulta</span>
-          <button class="button button--outline" type="button" data-room="Família" aria-label="Consultar acomodação para família">Consultar</button>
+          <div class="room__text">
+            <h3>Família</h3>
+            <p>Para ficar todo mundo perto, em acomodações que recebem até 6 pessoas.</p>
+            <span class="room__price">Diária sob consulta</span>
+            <button class="button button--outline" type="button" data-room="Família" aria-label="Consultar acomodação para família">Consultar</button>
+          </div>
+          <div class="room__photos">
+            <button class="photo" type="button"><img src="img/quarto-familia-1280.webp" width="1280" height="960" loading="lazy" alt="Quarto com uma cama de casal entre duas camas de solteiro"><span class="photo__caption">Casal e duas de solteiro</span></button>
+          </div>
         </li>
         <li class="room">
-          <h3>Amigos &amp; grupos</h3>
-          <p>Para a turma que viaja junta. Diga quantos vêm e ajudamos a organizar a estadia.</p>
-          <span class="room__price">Diária sob consulta</span>
-          <button class="button button--outline" type="button" data-room="Amigos &amp; grupos" aria-label="Consultar acomodação para amigos e grupos">Consultar</button>
+          <div class="room__text">
+            <h3>Amigos &amp; grupos</h3>
+            <p>Para a turma que viaja junta. Diga quantos vêm e ajudamos a organizar a estadia.</p>
+            <span class="room__price">Diária sob consulta</span>
+            <button class="button button--outline" type="button" data-room="Amigos &amp; grupos" aria-label="Consultar acomodação para amigos e grupos">Consultar</button>
+          </div>
+          <div class="room__photos room__photos--wide">
+            <button class="photo" type="button"><img src="img/quarto-grupo-1600.webp" width="1600" height="1050" loading="lazy" alt="Quarto amplo de parede lilás com várias camas lado a lado"><span class="photo__caption">Várias camas</span></button>
+            <button class="photo" type="button"><img src="img/quarto-solteiros-1200.webp" width="1200" height="1600" loading="lazy" alt="Quarto com duas camas de solteiro e janela alta"><span class="photo__caption">Duas de solteiro</span></button>
+          </div>
         </li>
       </ul>
+      <div class="lounge">
+        <h3>A sala é <em>de todos</em></h3>
+        <div class="lounge__photos">
+          <button class="photo" type="button"><img src="img/sala-mesa-1200.webp" width="1200" height="1600" loading="lazy" alt="Mesa de vidro com seis cadeiras na sala, ao lado da escada enfeitada com luzes"><span class="photo__caption">Mesa para seis</span></button>
+          <button class="photo" type="button"><img src="img/sala-tv-1200.webp" width="1200" height="1600" loading="lazy" alt="Sala vista da escada, com mesa, televisão e porta de entrada com vidros coloridos"><span class="photo__caption">Sala com TV</span></button>
+          <button class="photo" type="button"><img src="img/sala-escada-1200.webp" width="1200" height="1600" loading="lazy" alt="Sala ampla de piso claro, com luzes na parede e na escada"><span class="photo__caption">Sala ampla</span></button>
+        </div>
+      </div>
     </section>
 
     <section class="gallery" id="galeria" aria-labelledby="galeria-titulo">
@@ -276,6 +301,7 @@
         <h2 id="localizacao-titulo">Bem no centro <em>de Bananeiras</em></h2>
         <address>Rua Presidente Castro Pinto, 316<br>Centro, Bananeiras/PB</address>
         <a class="button button--outline" href="https://www.google.com/maps/dir/?api=1&amp;destination=Rua+Presidente+Castro+Pinto+316+Centro+Bananeiras+PB" target="_blank" rel="noopener">Como chegar</a>
+        <button class="photo" type="button"><img src="img/fachada-real-1160.webp" width="1160" height="720" loading="lazy" alt="Frente da pousada em dia de sol, com muro de pedra escura e placa com o nome"><span class="photo__caption">É esta a fachada</span></button>
       </div>
       <div class="map">
         <p>Se o mapa não carregar, use o botão “Como chegar” para abrir a rota no Google Maps.</p>
@@ -299,7 +325,7 @@
     <div class="footer__inner wrap">
       <p class="footer__name">Pousada Aconchego da Serra <em>– Bananeiras/PB</em></p>
       <address>Rua Presidente Castro Pinto, 316, Centro<br><a href="https://wa.me/5583993656275" target="_blank" rel="noopener">(83) 99365-6275</a><br><a href="https://www.instagram.com/pousadaaconchegodaserra/" target="_blank" rel="noopener">@pousadaaconchegodaserra</a></address>
-      <p class="credits">Fotos da cidade: <a href="https://www.bananeiras.pb.gov.br/">Prefeitura de Bananeiras</a>. Imagens da fachada e da igreja geradas com IA.</p>
+      <p class="credits">Fotos da cidade: <a href="https://www.bananeiras.pb.gov.br/">Prefeitura de Bananeiras</a>. Imagens da capa e da igreja geradas com IA.</p>
     </div>
   </footer>
 
