@@ -1,4 +1,5 @@
 import { countNights, pluralize, validateBooking, whatsappUrl } from "./booking.js";
+import { setupMeasurement, track } from "./measurement.js";
 
 const $ = (selector) => document.querySelector(selector);
 
@@ -80,6 +81,7 @@ function setupBooking() {
 
     const url = whatsappUrl(booking);
     window.open(url, "_blank", "noopener");
+    track("pedido_reserva");
     const link = Object.assign(document.createElement("a"), {
       href: url, target: "_blank", rel: "noopener", textContent: "Abrir a conversa",
     });
@@ -149,3 +151,4 @@ setupNav();
 setupFloatingWhatsapp();
 setupBooking();
 setupLightbox();
+setupMeasurement();

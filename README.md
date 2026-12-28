@@ -31,6 +31,10 @@ Na VPS, o site fica em `/srv/pousada` e roda com `compose.prod.yaml`, sem porta 
 
 O domínio aparece em `public/index.html` (canonical, Open Graph e JSON-LD), `public/robots.txt`, `public/sitemap.xml` e `pousada.caddy`. Se ele mudar, troque nos quatro. O JSON-LD só traz dados confirmados pela pousada. Ao mudar o conteúdo ou as fotos, atualize também `lastmod` e a lista de imagens em `public/sitemap.xml`. As imagens ficam 7 dias no cache do navegador: ao trocar uma foto, use um nome de arquivo novo.
 
+## Medição de visitas
+
+O Tag Manager (`GTM-M86R2CGK`) só carrega no domínio de produção e depois do aceite no aviso de cookies; o Google Analytics é configurado dentro dele. O site envia dois eventos, sem dados do hóspede: `clique_whatsapp` e `pedido_reserva`. No Analytics, mantenha desligados “Cliques de saída” e “Interações com formulários”: o link do WhatsApp leva o nome do hóspede. Se a coleta mudar, atualize `public/privacidade.html`.
+
 ## Fotos
 
 Os originais ficam em `fotos/cidade` e `fotos/pousada`, fora do Git. O site usa versões WebP reduzidas e sem metadados, em `public/img`.
