@@ -108,9 +108,27 @@ function setupLightbox() {
     caption.textContent = photos[current].querySelector(".photo__caption").textContent;
   };
 
-  photos.forEach((photo, index) => photo.addEventListener("click", () => {
+  const open = async (index) => {
     show(index);
+    await image.decode().catch(() => {});
     dialog.showModal();
+  };
+
+  const openFromThumb = (index) => {
+    const thumb = photos[index].querySelector("img");
+    thumb.style.viewTransitionName = "foto";
+    const transition = document.startViewTransition(async () => {
+      thumb.style.viewTransitionName = "";
+      image.style.viewTransitionName = "foto";
+      await open(index);
+    });
+    transition.finished.finally(() => { image.style.viewTransitionName = ""; });
+  };
+
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  photos.forEach((photo, index) => photo.addEventListener("click", () => {
+    if (document.startViewTransition && !reducedMotion.matches) openFromThumb(index);
+    else open(index);
   }));
   dialog.addEventListener("click", (event) => {
     const step = event.target.closest("[data-step]");

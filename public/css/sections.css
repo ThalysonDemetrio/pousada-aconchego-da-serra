@@ -204,5 +204,5 @@
 .lightbox::backdrop { background: rgb(12 22 17 / 0.94); }
 .lightbox img { width: 100%; max-height: 76vh; object-fit: contain; }
 .lightbox figcaption { margin-top: 14px; font: 500 1.5rem/1.2 var(--serif); text-align: center; }
-.lightbox__controls { display: flex; justify-content: center; gap: 8px; margin-top: 10px; }
+.lightbox__controls { display: flex; justify-content: center; gap: 8px; margin-top: 10px; padding-bottom: 6px; }
 .lightbox__controls button { min-height: 48px; padding: 0 18px; border: 0; background: none; text-decoration: underline; text-underline-offset: 0.3em; }
