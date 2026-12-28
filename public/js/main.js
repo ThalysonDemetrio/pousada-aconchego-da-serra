@@ -29,8 +29,12 @@ function setupNav() {
 
 function setupFloatingWhatsapp() {
   const button = $(".whats");
-  new IntersectionObserver(([actions]) => button.classList.toggle("is-hidden", actions.isIntersecting))
-    .observe($(".hero .actions"));
+  const visible = new Set();
+  const observer = new IntersectionObserver((entries) => {
+    for (const { target, isIntersecting } of entries) visible[isIntersecting ? "add" : "delete"](target);
+    button.classList.toggle("is-hidden", visible.size > 0);
+  });
+  for (const area of [$(".hero .actions"), $("#form-reserva")]) observer.observe(area);
 }
 
 function localToday() {

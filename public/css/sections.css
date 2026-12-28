@@ -156,6 +156,9 @@
 .field label span, .field output { color: var(--ink-soft); font-weight: 400; }
 .field output { color: var(--accent); }
 .field input, .field select, .field textarea { width: 100%; min-height: 50px; padding: 10px 14px; border: 1px solid var(--line); border-radius: var(--radius-control); background: var(--surface); caret-color: var(--accent); transition: border-color 0.2s; }
+/* No iPhone, o campo de data nativo ignora a largura e vaza do formulário */
+.field input[type="date"] { display: block; min-width: 0; max-width: 100%; -webkit-appearance: none; appearance: none; }
+.field ::-webkit-date-and-time-value { text-align: left; }
 .field textarea { display: block; resize: vertical; }
 .field ::placeholder { color: var(--ink-soft); opacity: 1; }
 .field :is(input, select, textarea):hover { border-color: var(--ink-soft); }
