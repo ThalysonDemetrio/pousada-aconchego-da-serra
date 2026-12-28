@@ -29,7 +29,7 @@ Na VPS, o site fica em `/srv/pousada` e roda com `compose.prod.yaml`, sem porta 
 
 ## Domínio e Google
 
-O domínio aparece em `public/index.html` (canonical, Open Graph e JSON-LD), `public/robots.txt`, `public/sitemap.xml` e `pousada.caddy`. Se ele mudar, troque nos quatro. O JSON-LD só traz dados confirmados pela pousada.
+O domínio aparece em `public/index.html` (canonical, Open Graph e JSON-LD), `public/robots.txt`, `public/sitemap.xml` e `pousada.caddy`. Se ele mudar, troque nos quatro. O JSON-LD só traz dados confirmados pela pousada. Ao mudar o conteúdo ou as fotos, atualize também `lastmod` e a lista de imagens em `public/sitemap.xml`. As imagens ficam 7 dias no cache do navegador: ao trocar uma foto, use um nome de arquivo novo.
 
 ## Fotos
 
