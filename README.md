@@ -33,7 +33,7 @@ O domínio aparece em `public/index.html` (canonical, Open Graph e JSON-LD), `pu
 
 ## Medição de visitas
 
-O Tag Manager (`GTM-M86R2CGK`) só carrega no domínio de produção e depois do aceite no aviso de cookies; o Google Analytics é configurado dentro dele. O site envia dois eventos, sem dados do hóspede: `clique_whatsapp` e `pedido_reserva`. No Analytics, mantenha desligados “Cliques de saída” e “Interações com formulários”: o link do WhatsApp leva o nome do hóspede. Se a coleta mudar, atualize `public/privacidade.html`.
+O Tag Manager (`GTM-K4HWBVRW`) só carrega no domínio de produção e depois do aceite no aviso de cookies; o Google Analytics (`G-16M6QC3EQX`) já vem dentro dele. O site envia dois eventos, sem dados do hóspede: `clique_whatsapp` e `pedido_reserva`. No Analytics, mantenha desligados “Cliques de saída”, “Interações com formulários” e a coleta automática de dados fornecidos pelo usuário. Se a coleta mudar, atualize `public/privacidade.html`.
 
 ## Fotos
 

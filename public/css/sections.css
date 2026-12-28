@@ -227,7 +227,7 @@
 .consent { position: fixed; z-index: 16; left: 20px; bottom: 20px; display: grid; gap: 14px; width: min(400px, calc(100vw - 40px)); padding: 20px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg); box-shadow: var(--shadow); font-size: 1rem; line-height: 1.5; }
 .consent[hidden] { display: none; }
 .consent__actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.credits button { padding: 0; border: 0; background: none; text-decoration: underline; text-underline-offset: 0.25em; }
+.credits button, .form__status button { padding: 0; border: 0; background: none; text-decoration: underline; text-underline-offset: 0.25em; }
 
 /* Página de privacidade */
 .legal { padding-block: clamp(40px, 6vw, 80px); }

@@ -82,10 +82,10 @@ function setupBooking() {
     const url = whatsappUrl(booking);
     window.open(url, "_blank", "noopener");
     track("pedido_reserva");
-    const link = Object.assign(document.createElement("a"), {
-      href: url, target: "_blank", rel: "noopener", textContent: "Abrir a conversa",
-    });
-    status.replaceChildren("Sua mensagem está pronta no WhatsApp. Se ele não abriu: ", link);
+    // Botão, não link: o Analytics registra o endereço dos links clicados, e este leva o nome do hóspede
+    const retry = Object.assign(document.createElement("button"), { type: "button", textContent: "Abrir a conversa" });
+    retry.addEventListener("click", () => window.open(url, "_blank", "noopener"));
+    status.replaceChildren("Sua mensagem está pronta no WhatsApp. Se ele não abriu: ", retry);
   });
 
   for (const button of document.querySelectorAll("[data-room], [data-note]")) {

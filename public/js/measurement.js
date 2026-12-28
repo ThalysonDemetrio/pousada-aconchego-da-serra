@@ -1,4 +1,4 @@
-const CONTAINER_ID = "GTM-M86R2CGK";
+const CONTAINER_ID = "GTM-K4HWBVRW";
 const PRODUCTION_HOST = "aconchegodaserrabananeiras.com.br";
 const CHOICE_KEY = "medicao";
 
@@ -35,7 +35,7 @@ function clearCookies() {
 
 /** @param {"clique_whatsapp" | "pedido_reserva"} event Nunca envie aqui o que o hóspede digitou. */
 export function track(event) {
-  if (active) window.dataLayer.push({ event });
+  if (active) gtag("event", event);
 }
 
 export function setupMeasurement() {
@@ -62,7 +62,6 @@ export function setupMeasurement() {
   });
 
   document.addEventListener("click", (event) => {
-    const link = event.target.closest('a[href^="https://wa.me/"]');
-    if (link && !link.closest("#status-reserva")) track("clique_whatsapp");
+    if (event.target.closest('a[href^="https://wa.me/"]')) track("clique_whatsapp");
   });
 }
