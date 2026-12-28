@@ -1,8 +1,7 @@
 /* Movimento: as fotos se abrem como uma janela. O conteúdo já nasce visível; sem suporte, nada some. */
 @media (prefers-reduced-motion: no-preference) {
   /* Capa: entrada única, na ordem de leitura */
-  .hero .chip, .hero h1, .hero h1 em, .hero__lead, .hero .actions { animation: rise 0.8s var(--ease) backwards; }
-  .hero h1 { animation-delay: 0.08s; }
+  .hero h1, .hero h1 em, .hero__lead, .hero .actions { animation: rise 0.8s var(--ease) backwards; }
   .hero h1 em { animation-delay: 0.2s; }
   .hero__lead { animation-delay: 0.32s; }
   .hero .actions { animation-delay: 0.42s; }
