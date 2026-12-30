@@ -54,7 +54,7 @@ Os efeitos ficam em `public/css/motion.css`, e a cena da igreja é conduzida por
 ## Conteúdo e pendências
 
 - A fachada da capa e a Igreja Matriz são imagens geradas com IA, enviadas pelo dono do projeto. A fachada real está em `img/fachada-real-1160.webp`, na seção Como chegar. As demais fotos devem ser sempre recentes.
-- As avaliações, com nome e foto, são cópias das publicadas no perfil do Google. Ao trocar, copie o texto exato e retire as que forem apagadas lá.
-- As fotos da cidade são da Prefeitura de Bananeiras (2025 e 2026). Falta a autorização dela por escrito para uso comercial.
+- As avaliações, com nome e foto, são cópias das publicadas no perfil do Google. Flavio autorizou o uso da foto (informado em 30/12/2026). Ao trocar, copie o texto exato e retire as que forem apagadas lá.
+- As fotos da cidade são da Prefeitura de Bananeiras (2025 e 2026). O dono do projeto informou em 30/12/2026 que obteve a autorização dela; guarde o comprovante fora do repositório, que é público.
 - A seção Festas não traz datas futuras. Atualize quando a prefeitura divulgar a programação.
 - O símbolo do cabeçalho e o ícone da aba foram redesenhados em vetor a partir do logo original (`fotos/pousada/icone.jpeg`). O da aba é simplificado para ser legível em tamanho pequeno.
