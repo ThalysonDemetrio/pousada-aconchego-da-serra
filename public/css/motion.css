@@ -5,6 +5,9 @@
   .hero__lead { animation-delay: 0.32s; }
   .hero .actions { animation-delay: 0.42s; }
 
+  /* Foto da capa: a janela se abre e a câmera recua uma vez, do letreiro até a fachada inteira */
+  .hero__photo { transform-origin: 38% 45%; animation: open-hero 1.8s var(--ease) both, pull-back 11s cubic-bezier(0.22, 0.6, 0.3, 1) both; }
+
   .button:active { scale: 0.98; }
 
   /* Dúvidas: a resposta desce em vez de saltar */
@@ -17,7 +20,9 @@
   ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.3s; }
 
   @supports (animation-timeline: view()) {
-    .about__photo, .event img, .comforts__photo { animation: open-window linear both; animation-timeline: view(); animation-range: entry 5% cover 38%; }
+    /* Ao rolar, a foto acompanha mais devagar que a página */
+    .hero__photo { animation: open-hero 1.8s var(--ease) both, pull-back 11s cubic-bezier(0.22, 0.6, 0.3, 1) both, trail linear both; animation-timeline: auto, auto, scroll(root); animation-range: normal, normal, 0 100svh; }
+    .event img, .comforts__photo { animation: open-window linear both; animation-timeline: view(); animation-range: entry 5% cover 38%; }
     /* .photo recorta a imagem, então a linha do tempo precisa ficar nela */
     .photo { view-timeline: --photo; }
     .photo img { animation: settle-photo linear both; animation-timeline: --photo; animation-range: entry 0% cover 45%; }
@@ -26,6 +31,42 @@
   }
 }
 @keyframes rise { from { translate: 0 22px; } }
+@keyframes open-hero { from { clip-path: inset(12% 9% round 40px); } to { clip-path: inset(0); } }
+@keyframes pull-back { from { transform: scale(1.18); } to { transform: scale(1); } }
+@keyframes trail { to { translate: 0 16%; } }
 @keyframes open-window { from { clip-path: inset(9% 11% round 40px); } to { clip-path: inset(0 round var(--radius)); } }
 @keyframes settle-photo { from { scale: 1.1; } to { scale: 1; } }
 @keyframes draw { from { stroke-dashoffset: 130; } to { stroke-dashoffset: 0; } }
+
+/* Igreja: surge na névoa dentro de um arco, fica nítida, a porta se abre e a seção Festas sai de dentro dela.
+   A cena inteira dura 1s: as animações ficam pausadas e church.js move o tempo delas conforme a rolagem. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .church { --arch: inset(16% 36% 10% round 50vw 50vw 0 0); width: 100%; height: 380svh; padding: 0; }
+  .church__stage { position: sticky; top: 0; height: 100svh; border-radius: 0; animation: arch 0.34s cubic-bezier(0.4, 0, 0.5, 1) both paused; }
+  .church__plate { --w: max(108vw, 178svh); position: absolute; top: 50%; left: 50%; width: var(--w); margin: calc(var(--w) * -0.28125) 0 0 calc(var(--w) * -0.53); transform-origin: 51.64% 81.8%; will-change: transform; animation: enter-church 0.28s 0.4s both paused; }
+  .church img { aspect-ratio: 16 / 9; }
+  /* Desfoque já pronto na imagem: animar filter obrigaria a redesenhar a tela a cada quadro */
+  .church .church__mist { position: absolute; inset: 0; display: block; height: 100%; will-change: opacity; animation: clear 0.2s 0.02s both paused; }
+  .church .church__mist--soft { animation-duration: 0.18s; animation-delay: 0.15s; }
+  /* Posição medida sobre a porta central da foto. Nasce 10x maior e reduzida, para a borda seguir nítida no zoom */
+  .church__door { position: absolute; top: 28.25%; left: 39.65%; display: block; width: 24%; height: 107%; border-radius: 50% 50% 0 0 / 20% 20% 0 0; background: var(--bg); will-change: transform; animation: open-door 0.09s ease-in-out 0.35s both paused, fill-door 0.11s ease-in 0.57s both paused; }
+  .church .photo__caption { left: 50%; bottom: 3svh; white-space: nowrap; translate: -50% 0; -webkit-backdrop-filter: none; backdrop-filter: none; animation: caption 0.18s linear 0.25s both paused; }
+  .events { position: relative; margin-top: -100svh; }
+}
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) and (max-width: 700px) {
+  .church { --arch: inset(18% 16% 14% round 50vw 50vw 0 0); }
+}
+@keyframes arch { from { clip-path: var(--arch); } to { clip-path: inset(0 round 0); } }
+@keyframes clear { to { opacity: 0; } }
+@keyframes open-door { from { scale: 0 0.1; } to { scale: 0.1; } }
+/* Cada trecho multiplica o tamanho pelo mesmo tanto: assim a aproximação parece ter velocidade constante */
+@keyframes enter-church {
+  0%, 25%, 50%, 75% { animation-timing-function: cubic-bezier(0.333, 0.235, 0.667, 0.545); }
+  0% { transform: scale(1); }
+  25% { transform: scale(1.934); }
+  50% { transform: scale(3.742); }
+  75% { transform: scale(7.238); }
+  100% { transform: scale(14); }
+}
+@keyframes fill-door { to { transform: scale(7); } }
+@keyframes caption { 0%, 100% { opacity: 0; } 35%, 70% { opacity: 1; } }

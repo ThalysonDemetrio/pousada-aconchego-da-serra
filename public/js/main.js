@@ -1,4 +1,5 @@
 import { countNights, pluralize, validateBooking, whatsappUrl } from "./booking.js";
+import { setupChurch } from "./church.js";
 import { setupMeasurement, track } from "./measurement.js";
 
 const $ = (selector) => document.querySelector(selector);
@@ -151,4 +152,5 @@ setupNav();
 setupFloatingWhatsapp();
 setupBooking();
 setupLightbox();
+setupChurch();
 setupMeasurement();

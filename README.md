@@ -43,6 +43,10 @@ O Tag Manager (`GTM-K4HWBVRW`) só carrega no domínio de produção e depois do
 
 Os originais ficam em `fotos/cidade` e `fotos/pousada`, fora do Git. O site usa versões WebP reduzidas e sem metadados, em `public/img`.
 
+## Movimento
+
+Os efeitos ficam em `public/css/motion.css`, e a cena da igreja é conduzida por `public/js/church.js`. Quem desliga as animações no aparelho vê tudo parado: no Windows, a opção fica em Configurações → Acessibilidade → Efeitos visuais. A porta da cena tem posição medida sobre a foto: ao trocar a imagem da igreja, meça de novo e gere as duas versões embaçadas (`igreja-suave-480.webp` e `igreja-nevoa-240.webp`).
+
 ## Conteúdo e pendências
 
 - A fachada da capa e a Igreja Matriz são imagens geradas com IA, enviadas pelo dono do projeto. A fachada real está em `img/fachada-real-1160.webp`, na seção Como chegar. As demais fotos devem ser sempre recentes.
