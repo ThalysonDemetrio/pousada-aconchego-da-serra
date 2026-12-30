@@ -39,9 +39,9 @@ O Tag Manager (`GTM-K4HWBVRW`) só carrega no domínio de produção e depois do
 
 Os originais ficam em `fotos/cidade` e `fotos/pousada`, fora do Git. O site usa versões WebP reduzidas e sem metadados, em `public/img`.
 
-## Conteúdo provisório
+## Conteúdo e pendências
 
 - A fachada da capa e a Igreja Matriz são imagens geradas com IA, enviadas pelo dono do projeto. A fachada real está em `img/fachada-real-1160.webp`, na seção Como chegar. As demais fotos devem ser sempre recentes.
 - As fotos da cidade são da Prefeitura de Bananeiras (2025 e 2026). Falta a autorização dela por escrito para uso comercial.
 - A seção Festas não traz datas futuras. Atualize quando a prefeitura divulgar a programação.
-- O símbolo ao lado do nome é provisório, até chegar o logo original.
+- O símbolo do cabeçalho e o ícone da aba foram redesenhados em vetor a partir do logo original (`fotos/pousada/icone.jpeg`). O da aba é simplificado para ser legível em tamanho pequeno.
