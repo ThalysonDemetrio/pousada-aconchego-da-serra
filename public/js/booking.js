@@ -25,12 +25,12 @@ export function pluralize(count, singular, plural) {
 export function validateBooking(booking, today) {
   /** @type {Partial<Record<keyof Booking, string>>} */
   const errors = {};
-  if (!booking.checkin) errors.checkin = "Escolha o dia da chegada.";
+  if (!booking.checkin) errors.checkin = "Escolha a data do check-in.";
   else if (booking.checkin < today) errors.checkin = "Essa data já passou. Escolha hoje ou um dia à frente.";
 
-  if (!booking.checkout) errors.checkout = "Escolha o dia da saída.";
+  if (!booking.checkout) errors.checkout = "Escolha a data do check-out.";
   else if (booking.checkin && countNights(booking.checkin, booking.checkout) === 0)
-    errors.checkout = "A saída precisa ser depois da chegada.";
+    errors.checkout = "O check-out precisa ser depois do check-in.";
 
   if (!booking.name.trim()) errors.name = "Diga seu nome para a gente saber quem vem.";
   return errors;
@@ -45,11 +45,11 @@ export function whatsappUrl(booking) {
     "Olá! Gostaria de consultar uma reserva na Pousada Aconchego da Serra – Bananeiras/PB.",
     "",
     `Nome: ${booking.name.trim()}`,
-    `Chegada: ${toBrazilianDate(booking.checkin)}`,
-    `Saída: ${toBrazilianDate(booking.checkout)}`,
+    `Check-in: ${toBrazilianDate(booking.checkin)}`,
+    `Check-out: ${toBrazilianDate(booking.checkout)}`,
     `Estadia: ${pluralize(countNights(booking.checkin, booking.checkout), "noite", "noites")}`,
-    `Hóspedes: ${pluralize(Number(booking.guests), "pessoa", "pessoas")}`,
-    `Acomodação: ${booking.room}`,
+    `Nº de pessoas: ${booking.guests}`,
+    `Tipo de acomodação: ${booking.room}`,
   ];
   if (booking.notes.trim()) lines.push(`Observações: ${booking.notes.trim()}`);
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`;

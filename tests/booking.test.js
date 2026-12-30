@@ -53,14 +53,16 @@ describe("whatsappUrl", () => {
   });
   test("leva todos os dados do pedido", () => {
     const text = messageOf({ ...valid, notes: "Chegamos à noite & com bebê" });
-    for (const part of ["Pousada Aconchego da Serra", "15/01/2027", "18/01/2027", "3 noites", "2 pessoas", "Casal", "Ana Souza", "Chegamos à noite & com bebê"]) {
+    for (const part of ["Pousada Aconchego da Serra", "Check-in: 15/01/2027", "Check-out: 18/01/2027", "3 noites", "Nº de pessoas: 2", "Tipo de acomodação: Casal", "Ana Souza", "Chegamos à noite & com bebê"]) {
       expect(text).toContain(part);
     }
   });
+  test("aceita grupo maior que 6", () => {
+    expect(messageOf({ ...valid, guests: "mais de 6" })).toContain("Nº de pessoas: mais de 6\n");
+  });
   test("usa singular e omite observações vazias", () => {
-    const text = messageOf({ ...valid, checkout: "2027-01-16", guests: "1" });
+    const text = messageOf({ ...valid, checkout: "2027-01-16" });
     expect(text).toContain("1 noite\n");
-    expect(text).toContain("1 pessoa\n");
     expect(text).not.toContain("Observações");
   });
 });
