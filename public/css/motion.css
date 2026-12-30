@@ -41,22 +41,36 @@
 /* Igreja: surge na névoa dentro de um arco, fica nítida, a porta se abre e a seção Festas sai de dentro dela.
    A cena inteira dura 1s: as animações ficam pausadas e church.js move o tempo delas conforme a rolagem. */
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
-  .church { --arch: inset(16% 36% 10% round 50vw 50vw 0 0); width: 100%; height: 380svh; padding: 0; }
-  .church__stage { position: sticky; top: 0; height: 100svh; border-radius: 0; animation: arch 0.34s cubic-bezier(0.4, 0, 0.5, 1) both paused; }
-  .church__plate { --w: max(108vw, 178svh); position: absolute; top: 50%; left: 50%; width: var(--w); margin: calc(var(--w) * -0.28125) 0 0 calc(var(--w) * -0.53); transform-origin: 51.64% 81.8%; will-change: transform; animation: enter-church 0.28s 0.4s both paused; }
+  .church { --r: 14vw; --top: 16svh; --bottom: 10svh; --grow: 4; --k: 1; width: 100%; height: 380svh; padding: 0; }
+  .church__stage { position: sticky; top: 0; height: 100svh; border-radius: 0; }
+  /* Moldura com um arco vazado: só aumenta de escala, sem recortar a foto a cada quadro.
+     Passa 8px da cena para a foto não vazar em uma linha na borda */
+  .church__stage::after { content: ""; position: absolute; inset: -8px; transform-origin: 50% 62%; will-change: transform; background:
+    radial-gradient(circle at 50% 100%, transparent calc(var(--r) - 1px), var(--bg) var(--r)) 50% calc(var(--top) + 8px) / calc(2 * var(--r) + 2px) var(--r) no-repeat,
+    linear-gradient(var(--bg) 0 0) 0 0 / 100% calc(var(--top) + 9px) no-repeat,
+    linear-gradient(var(--bg) 0 0) 0 0 / calc(50% - var(--r)) 100% no-repeat,
+    linear-gradient(var(--bg) 0 0) 100% 0 / calc(50% - var(--r)) 100% no-repeat,
+    linear-gradient(var(--bg) 0 0) 0 100% / 100% calc(var(--bottom) + 8px) no-repeat;
+    animation: arch 0.34s cubic-bezier(0.5, 0, 0.6, 1) both paused; }
+  /* --k divide o tamanho real da camada, e scale devolve: gasta k² menos memória de vídeo */
+  .church__plate { --w: calc(max(108vw, 178svh) / var(--k)); position: absolute; top: 50%; left: 50%; width: var(--w); aspect-ratio: 16 / 9; margin: calc(var(--w) * (0.178875 * var(--k) - 0.460125)) 0 0 calc(var(--w) * (-0.0136 * var(--k) - 0.5164)); scale: var(--k); transform-origin: 51.64% 81.8%; will-change: transform; animation: enter-church 0.28s 0.4s both paused; }
   .church img { aspect-ratio: 16 / 9; }
   /* Desfoque já pronto na imagem: animar filter obrigaria a redesenhar a tela a cada quadro */
-  .church .church__mist { position: absolute; inset: 0; display: block; height: 100%; will-change: opacity; animation: clear 0.2s 0.02s both paused; }
+  .church .church__mist { position: absolute; inset: 0; display: block; width: 25%; height: 25%; transform: scale(4); transform-origin: 0 0; will-change: transform, opacity; animation: clear 0.2s 0.02s both paused; }
   .church .church__mist--soft { animation-duration: 0.18s; animation-delay: 0.15s; }
   /* Posição medida sobre a porta central da foto. Nasce 10x maior e reduzida, para a borda seguir nítida no zoom */
   .church__door { position: absolute; top: 28.25%; left: 39.65%; display: block; width: 24%; height: 107%; border-radius: 50% 50% 0 0 / 20% 20% 0 0; background: var(--bg); will-change: transform; animation: open-door 0.09s ease-in-out 0.35s both paused, fill-door 0.11s ease-in 0.57s both paused; }
-  .church .photo__caption { left: 50%; bottom: 3svh; white-space: nowrap; translate: -50% 0; -webkit-backdrop-filter: none; backdrop-filter: none; animation: caption 0.18s linear 0.25s both paused; }
+  .church .photo__caption { left: 50%; bottom: 3svh; white-space: nowrap; z-index: 1; translate: -50% 0; -webkit-backdrop-filter: none; backdrop-filter: none; animation: caption 0.18s linear 0.25s both paused; }
   .events { position: relative; margin-top: -100svh; }
 }
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) and (max-width: 700px) {
-  .church { --arch: inset(18% 16% 14% round 50vw 50vw 0 0); }
+  .church { --r: 34vw; --top: 18svh; --bottom: 14svh; --grow: 2; --k: 2; }
 }
-@keyframes arch { from { clip-path: var(--arch); } to { clip-path: inset(0 round 0); } }
+/* No celular em pé a foto é só o trecho do meio: 40% da largura, a partir de 33% */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) and (max-width: 700px) and (max-aspect-ratio: 7/10) {
+  .church picture img { position: absolute; top: 0; left: 33%; width: 40%; height: 100%; aspect-ratio: auto; }
+}
+@keyframes arch { to { transform: scale(var(--grow)); visibility: hidden; } }
 @keyframes clear { to { opacity: 0; } }
 @keyframes open-door { from { scale: 0 0.1; } to { scale: 0.1; } }
 /* Cada trecho multiplica o tamanho pelo mesmo tanto: assim a aproximação parece ter velocidade constante */

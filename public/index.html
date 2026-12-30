@@ -161,7 +161,10 @@
     <div class="church">
       <div class="church__stage">
         <div class="church__plate">
-          <img src="img/igreja-2400.webp" srcset="img/igreja-1400.webp 1400w, img/igreja-2400.webp 2400w" sizes="(max-width: 700px) 180vh, 108vw" width="2400" height="1350" loading="lazy" alt="Ilustração da Igreja Matriz de Bananeiras ao entardecer, cercada pelo casario e pelas serras verdes">
+          <picture>
+            <source media="(max-width: 700px) and (max-aspect-ratio: 7/10)" srcset="img/igreja-celular-960.webp" width="960" height="1350">
+            <img src="img/igreja-2400.webp" srcset="img/igreja-1400.webp 1400w, img/igreja-2400.webp 2400w" sizes="108vw" width="2400" height="1350" loading="lazy" alt="Ilustração da Igreja Matriz de Bananeiras ao entardecer, cercada pelo casario e pelas serras verdes">
+          </picture>
           <img class="church__mist church__mist--soft" src="img/igreja-suave-480.webp" width="480" height="270" loading="lazy" alt="">
           <img class="church__mist" src="img/igreja-nevoa-240.webp" width="240" height="135" loading="lazy" alt="">
           <span class="church__door"></span>
@@ -176,7 +179,7 @@
         <p>Duas épocas enchem Bananeiras de gente e de música. Quem combina a estadia cedo escolhe com calma.</p>
       </div>
       <article class="event">
-        <img src="img/festa-reis-1400.webp" width="1400" height="933" loading="lazy" alt="Multidão diante do palco na festa de janeiro de 2026, com roda-gigante ao fundo">
+        <img src="img/festa-reis-1400.webp" srcset="img/festa-reis-800.webp 800w, img/festa-reis-1400.webp 1400w" sizes="(max-width: 700px) 60vw, 1400px" width="1400" height="933" loading="lazy" alt="Multidão diante do palco na festa de janeiro de 2026, com roda-gigante ao fundo">
         <div class="event__text">
           <h3>Festa de Reis</h3>
           <p class="event__when">Início de janeiro</p>
@@ -185,7 +188,7 @@
         </div>
       </article>
       <article class="event event--flip">
-        <img src="img/bandeirinhas-1280.webp" width="1280" height="854" loading="lazy" alt="Teto do coreto de Bananeiras coberto por bandeirinhas coloridas e um grande balão junino">
+        <img src="img/bandeirinhas-1280.webp" srcset="img/bandeirinhas-800.webp 800w, img/bandeirinhas-1280.webp 1280w" sizes="(max-width: 700px) 60vw, 1280px" width="1280" height="854" loading="lazy" alt="Teto do coreto de Bananeiras coberto por bandeirinhas coloridas e um grande balão junino">
         <div class="event__text">
           <h3>São João de Bananeiras</h3>
           <p class="event__when">Fim de maio a junho</p>
@@ -269,10 +272,10 @@
           <p>Praça, casario e serra: Bananeiras muda de roupa a cada festa. Toque nas fotos para ampliar.</p>
         </div>
         <div class="photos">
-          <button class="photo" type="button"><img src="img/praca-junina-1280.webp" width="1280" height="854" loading="lazy" alt="Praça iluminada com bandeirinhas e estandartes dos santos juninos"><span class="photo__caption">A praça no São João</span></button>
-          <button class="photo" type="button"><img src="img/centro-1280.webp" width="1280" height="853" loading="lazy" alt="Banda marcial em frente ao casario colorido do centro de Bananeiras, com bandeiras hasteadas"><span class="photo__caption">Casario do centro</span></button>
-          <button class="photo" type="button"><img src="img/natal-1200.webp" width="1200" height="800" loading="lazy" alt="Letreiro de Bananeiras com árvores de Natal e estrelas iluminadas"><span class="photo__caption">Natal Luzes da Serra</span></button>
-          <button class="photo" type="button"><img src="img/forro-1200.webp" width="1200" height="800" loading="lazy" alt="Trio de forró visto de costas, tocando no coreto enfeitado"><span class="photo__caption">Forró no Coreto</span></button>
+          <button class="photo" type="button"><img src="img/praca-junina-1280.webp" srcset="img/praca-junina-800.webp 800w, img/praca-junina-1280.webp 1280w" sizes="(max-width: 700px) 60vw, 1280px" width="1280" height="854" loading="lazy" alt="Praça iluminada com bandeirinhas e estandartes dos santos juninos"><span class="photo__caption">A praça no São João</span></button>
+          <button class="photo" type="button"><img src="img/centro-1280.webp" srcset="img/centro-800.webp 800w, img/centro-1280.webp 1280w" sizes="(max-width: 700px) 60vw, 1280px" width="1280" height="853" loading="lazy" alt="Banda marcial em frente ao casario colorido do centro de Bananeiras, com bandeiras hasteadas"><span class="photo__caption">Casario do centro</span></button>
+          <button class="photo" type="button"><img src="img/natal-1200.webp" srcset="img/natal-800.webp 800w, img/natal-1200.webp 1200w" sizes="(max-width: 700px) 60vw, 1200px" width="1200" height="800" loading="lazy" alt="Letreiro de Bananeiras com árvores de Natal e estrelas iluminadas"><span class="photo__caption">Natal Luzes da Serra</span></button>
+          <button class="photo" type="button"><img src="img/forro-1200.webp" srcset="img/forro-800.webp 800w, img/forro-1200.webp 1200w" sizes="(max-width: 700px) 60vw, 1200px" width="1200" height="800" loading="lazy" alt="Trio de forró visto de costas, tocando no coreto enfeitado"><span class="photo__caption">Forró no Coreto</span></button>
         </div>
 
         <div class="section-head section-head--reels">
@@ -288,7 +291,7 @@
     </section>
 
     <section class="booking" id="reserva" aria-labelledby="reserva-titulo">
-      <img class="booking__photo" src="img/campo-1280.webp" width="1280" height="720" loading="lazy" alt="">
+      <img class="booking__photo" src="img/campo-1280.webp" srcset="img/campo-800.webp 800w, img/campo-1280.webp 1280w" sizes="(max-width: 700px) 60vw, 1280px" width="1280" height="720" loading="lazy" alt="">
       <div class="booking__inner wrap">
         <div class="booking__intro">
           <h2 id="reserva-titulo">Vamos combinar <em>sua vinda?</em></h2>

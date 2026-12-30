@@ -43,9 +43,13 @@ O Tag Manager (`GTM-K4HWBVRW`) só carrega no domínio de produção e depois do
 
 Os originais ficam em `fotos/cidade` e `fotos/pousada`, fora do Git. O site usa versões WebP reduzidas e sem metadados, em `public/img`.
 
+## Peso
+
+Em 30/12/2026, sem contar Instagram, mapa e medição: no celular, 385 KB para abrir e 1,7 MB rolando até o fim; no computador, 443 KB e 2,4 MB. Tente não passar disso: foto nova com mais de 90 KB precisa de uma versão `-800` para o celular, no `srcset`.
+
 ## Movimento
 
-Os efeitos ficam em `public/css/motion.css`, e a cena da igreja é conduzida por `public/js/church.js`. Quem desliga as animações no aparelho vê tudo parado: no Windows, a opção fica em Configurações → Acessibilidade → Efeitos visuais. A porta da cena tem posição medida sobre a foto: ao trocar a imagem da igreja, meça de novo e gere as duas versões embaçadas (`igreja-suave-480.webp` e `igreja-nevoa-240.webp`).
+Os efeitos ficam em `public/css/motion.css`, e a cena da igreja é conduzida por `public/js/church.js`. Quem desliga as animações no aparelho vê tudo parado: no Windows, a opção fica em Configurações → Acessibilidade → Efeitos visuais. A porta da cena tem posição medida sobre a foto: ao trocar a imagem da igreja, meça de novo e gere de novo as duas versões embaçadas (`igreja-suave-480.webp` e `igreja-nevoa-240.webp`) e o recorte do celular (`igreja-celular-960.webp`).
 
 ## Conteúdo e pendências
 

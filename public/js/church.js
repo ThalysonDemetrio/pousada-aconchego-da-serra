@@ -1,4 +1,3 @@
-const SMOOTHING_MS = 130;
 
 /**
  * Conduz a cena da igreja: a rolagem (0 a 1) move o tempo das animações de motion.css, com amortecimento
@@ -6,6 +5,9 @@ const SMOOTHING_MS = 130;
  */
 export function setupChurch() {
   const scene = document.querySelector(".church");
+  const stage = scene.querySelector(".church__stage");
+  // O dedo já rola de forma contínua: amortecer muito faria a cena parecer atrasada
+  const smoothing = window.matchMedia("(pointer: coarse)").matches ? 50 : 130;
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   /** @type {Animation[]} */
   let animations = [];
@@ -15,7 +17,7 @@ export function setupChurch() {
 
   const target = () => {
     const { top, height } = scene.getBoundingClientRect();
-    return Math.min(1, Math.max(0, -top / (height - window.innerHeight)));
+    return Math.min(1, Math.max(0, -top / (height - stage.offsetHeight)));
   };
   const paint = (progress) => {
     current = progress;
@@ -31,7 +33,7 @@ export function setupChurch() {
       frame = 0;
       return;
     }
-    paint(current + gap * (1 - Math.exp(-elapsed / SMOOTHING_MS)));
+    paint(current + gap * (1 - Math.exp(-elapsed / smoothing)));
     frame = requestAnimationFrame(step);
   };
   const wake = () => {
