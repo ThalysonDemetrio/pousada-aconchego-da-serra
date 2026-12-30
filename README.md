@@ -31,6 +31,10 @@ Na VPS, o site fica em `/srv/pousada` e roda com `compose.prod.yaml`, sem porta 
 
 O domínio aparece em `public/index.html` (canonical, Open Graph e JSON-LD), `public/robots.txt`, `public/sitemap.xml` e `pousada.caddy`. Se ele mudar, troque nos quatro. O JSON-LD só traz dados confirmados pela pousada. Ao mudar o conteúdo ou as fotos, atualize também `lastmod` e a lista de imagens em `public/sitemap.xml`. As imagens ficam 7 dias no cache do navegador: ao trocar uma foto, use um nome de arquivo novo.
 
+## Segurança
+
+O `nginx.conf` envia os cabeçalhos de segurança e esconde a versão do servidor. O Content-Security-Policy só libera o próprio site, Tag Manager, Analytics, Instagram e Google Maps: ao incluir outro serviço externo, script ou estilo dentro do HTML, libere-o ali ou o navegador vai bloquear. O GitHub Pages não usa esse arquivo.
+
 ## Medição de visitas
 
 O Tag Manager (`GTM-K4HWBVRW`) só carrega no domínio de produção e depois do aceite no aviso de cookies; o Google Analytics (`G-16M6QC3EQX`) já vem dentro dele. O site envia dois eventos, sem dados do hóspede: `clique_whatsapp` e `pedido_reserva`. No Analytics, mantenha desligados “Cliques de saída”, “Interações com formulários” e a coleta automática de dados fornecidos pelo usuário. Se a coleta mudar, atualize `public/privacidade.html`.
